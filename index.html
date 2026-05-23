@@ -4,578 +4,450 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Signe Putna — Strategic Brand Growth</title>
+<meta name="description" content="Strategic Brand Growth Specialist. Luxury marketing, AI systems, digital storytelling.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500;1,600&display=swap" rel="stylesheet">
 <style>
-/* ===================== RESET + VARIABLES ===================== */
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
+/* ─── RESET ─────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+button { font-family: inherit; cursor: pointer; }
+a { text-decoration: none; color: inherit; }
+
+/* ─── TOKENS ─────────────────────────────────────────────── */
 :root {
-  --bg:          #faf8f4;
-  --bg2:         #f4f0e8;
-  --bg3:         #ede8dd;
-  --card:        #ffffff;
-  --card-hover:  #fffdf7;
-  --text:        #18150f;
-  --text2:       #7a7268;
-  --text3:       #b8b3ac;
-  --gold:        #b8923a;
-  --gold-lt:     #d4aa52;
-  --gold-dim:    rgba(184,146,58,0.28);
-  --gold-glow:   rgba(184,146,58,0.09);
-  --gold-bg:     rgba(184,146,58,0.06);
-  --blue:        #3a6fa8;
-  --blue-dim:    rgba(58,111,168,0.14);
-  --border:      rgba(24,21,15,0.09);
-  --border-gold: rgba(184,146,58,0.28);
-  --shadow:      0 2px 16px rgba(24,21,15,0.08);
-  --shadow-lg:   0 12px 40px rgba(24,21,15,0.12);
+  --ivory:      #faf8f4;
+  --ivory2:     #f4f0e7;
+  --ivory3:     #ece7da;
+  --white:      #ffffff;
+  --ink:        #17140d;
+  --ink2:       #78726a;
+  --ink3:       #b5b0a8;
+  --gold:       #b6902e;
+  --gold2:      #d4aa52;
+  --gold-tint:  rgba(182,144,46,0.07);
+  --gold-line:  rgba(182,144,46,0.22);
+  --rule:       rgba(23,20,13,0.08);
+  --shadow-sm:  0 1px 8px rgba(23,20,13,0.07);
+  --shadow-md:  0 4px 24px rgba(23,20,13,0.10);
+  --shadow-lg:  0 12px 48px rgba(23,20,13,0.13);
+  --r:          10px;
+  --nav-h:      52px;
 }
 
+/* ─── BASE ───────────────────────────────────────────────── */
 html, body {
   width: 100%; height: 100%;
   overflow: hidden;
-  background: var(--bg);
-  color: var(--text);
+  background: var(--ivory);
+  color: var(--ink);
   font-family: 'Inter Tight', sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
-/* ===================== SLIDE ENGINE ===================== */
-.slides-wrapper {
-  width: 100vw; height: 100dvh;
-  position: relative; overflow: hidden;
+/* ─── SLIDE ENGINE ───────────────────────────────────────── */
+.deck {
+  position: fixed;
+  inset: var(--nav-h) 0 0 0;
+  overflow: hidden;
 }
 .slide {
   position: absolute; inset: 0;
   display: flex; align-items: center; justify-content: center;
   opacity: 0; pointer-events: none;
-  transform: translateY(14px);
-  transition: opacity 0.6s cubic-bezier(0.4,0,0.2,1),
-              transform 0.6s cubic-bezier(0.4,0,0.2,1);
+  transform: translateY(18px);
+  transition: opacity .55s cubic-bezier(.4,0,.2,1), transform .55s cubic-bezier(.4,0,.2,1);
 }
-.slide.active {
-  opacity: 1; transform: translateY(0);
-  pointer-events: all;
+.slide.active { opacity: 1; transform: translateY(0); pointer-events: all; }
+
+.rv { opacity: 0; transform: translateY(18px); }
+.slide.active .rv { animation: up .6s cubic-bezier(.4,0,.2,1) both; }
+.slide.active .rv.a1 { animation-delay:.06s; }
+.slide.active .rv.a2 { animation-delay:.16s; }
+.slide.active .rv.a3 { animation-delay:.26s; }
+.slide.active .rv.a4 { animation-delay:.36s; }
+.slide.active .rv.a5 { animation-delay:.46s; }
+.slide.active .rv.a6 { animation-delay:.56s; }
+.slide.active .rv.a7 { animation-delay:.66s; }
+@keyframes up { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:translateY(0)} }
+
+/* ─── TOP NAV ────────────────────────────────────────────── */
+.topnav {
+  position: fixed; top: 0; left: 0; right: 0;
+  height: var(--nav-h);
+  background: rgba(250,248,244,0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--rule);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 2.4rem;
+  z-index: 500;
 }
-.r { opacity: 0; transform: translateY(20px); }
-.slide.active .r { animation: revealUp 0.65s cubic-bezier(0.4,0,0.2,1) both; }
-.slide.active .r:nth-child(1)  { animation-delay: 0.05s; }
-.slide.active .r:nth-child(2)  { animation-delay: 0.17s; }
-.slide.active .r:nth-child(3)  { animation-delay: 0.29s; }
-.slide.active .r:nth-child(4)  { animation-delay: 0.41s; }
-.slide.active .r:nth-child(5)  { animation-delay: 0.53s; }
-.slide.active .r:nth-child(6)  { animation-delay: 0.65s; }
-.slide.active .r.d1 { animation-delay: 0.10s; }
-.slide.active .r.d2 { animation-delay: 0.22s; }
-.slide.active .r.d3 { animation-delay: 0.34s; }
-.slide.active .r.d4 { animation-delay: 0.46s; }
-.slide.active .r.d5 { animation-delay: 0.58s; }
-.slide.active .r.d6 { animation-delay: 0.70s; }
-@keyframes revealUp {
-  from { opacity: 0; transform: translateY(20px); }
-  to   { opacity: 1; transform: translateY(0); }
+.logo { display: flex; align-items: center; gap: .9rem; }
+.logo-mark {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem; font-weight: 500; font-style: italic;
+  color: var(--gold); letter-spacing: .01em; line-height: 1;
+}
+.logo-sep { width: 1px; height: 18px; background: var(--rule); }
+.logo-name { font-size: .68rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--ink); display: block; }
+.logo-role { font-size: .57rem; font-weight: 300; letter-spacing: .08em; text-transform: uppercase; color: var(--ink3); display: block; margin-top: 1px; }
+.nav-right { display: flex; align-items: center; gap: 1.6rem; }
+#slide-name { font-size: .6rem; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--ink3); transition: color .3s; }
+#slide-name.lit { color: var(--gold); }
+#slide-num  { font-size: .6rem; font-weight: 300; letter-spacing: .14em; color: var(--ink3); }
+
+#pb {
+  position: fixed; top: var(--nav-h); left: 0; height: 1.5px;
+  background: linear-gradient(90deg, var(--gold), var(--gold2));
+  transition: width .5s ease; z-index: 501;
 }
 
-/* ===================== LAYOUT HELPERS ===================== */
-.s-bg  { position: absolute; inset: 0; z-index: 0; }
-.s-cnt {
+/* ─── SIDE DOTS ──────────────────────────────────────────── */
+#dots {
+  position: fixed; right: 1.4rem; top: 50%; transform: translateY(-50%);
+  display: flex; flex-direction: column; gap: .55rem; z-index: 400;
+}
+.dot { position: relative; width: 3px; height: 3px; border-radius: 2px; background: var(--ink3); cursor: pointer; transition: all .3s ease; }
+.dot.on { background: var(--gold); height: 20px; }
+.dot:hover .dot-tip { opacity: 1; transform: translateX(0) translateY(-50%); }
+.dot-tip {
+  position: absolute; right: 12px; top: 50%;
+  transform: translateX(4px) translateY(-50%);
+  background: var(--ink); color: var(--white);
+  font-size: .55rem; letter-spacing: .08em; text-transform: uppercase;
+  white-space: nowrap; padding: .25rem .6rem; border-radius: 4px;
+  opacity: 0; pointer-events: none; transition: all .2s ease;
+}
+
+/* ─── ARROWS ─────────────────────────────────────────────── */
+.arr {
+  position: fixed; bottom: 1.8rem; z-index: 400;
+  width: 36px; height: 36px; border-radius: 50%;
+  border: 1px solid var(--rule); background: var(--white);
+  color: var(--ink2); font-size: 13px;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: var(--shadow-sm); transition: all .3s ease;
+}
+.arr:hover { border-color: var(--gold-line); color: var(--gold); box-shadow: var(--shadow-md); }
+#ap { left: calc(50% - 46px); }
+#an { left: calc(50% + 10px); }
+
+/* ─── LAYOUT ─────────────────────────────────────────────── */
+.wrap {
   position: relative; z-index: 1;
-  width: min(90vw, 1100px);
-  height: min(88vh, 720px);
+  width: min(90vw, 1080px);
+  height: min(85vh, 680px);
   display: flex; flex-direction: column; justify-content: center;
 }
-.s-cnt.center { align-items: center; justify-content: center; text-align: center; }
-.grid2   { display: grid; grid-template-columns: 1fr 1fr;    gap: 4rem; align-items: center; }
-.grid2-r { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3.5rem; align-items: start; }
+.wrap.mid { align-items: center; text-align: center; }
+.g2  { display: grid; grid-template-columns: 1fr 1fr;    gap: 4rem; align-items: center; }
+.g2r { display: grid; grid-template-columns: 1.15fr 1fr; gap: 3.5rem; align-items: start; }
+.s-bg { position: absolute; inset: 0; z-index: 0; }
 
-/* ===================== GLOBAL CHROME ===================== */
-.site-logo { position: fixed; top: 2rem; left: 2rem; z-index: 200; }
-.logo-name {
-  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em;
-  text-transform: uppercase; color: var(--text); display: block;
+/* ─── TYPE ───────────────────────────────────────────────── */
+.eye {
+  font-size: .6rem; font-weight: 500; letter-spacing: .22em;
+  text-transform: uppercase; color: var(--gold); display: block; margin-bottom: .85rem;
 }
-.logo-role {
-  font-size: 0.58rem; font-weight: 300; letter-spacing: 0.1em;
-  text-transform: uppercase; color: var(--text3); display: block; margin-top: 2px;
-}
-#pb {
-  position: fixed; top: 0; left: 0; height: 1.5px;
-  background: linear-gradient(90deg, var(--gold), var(--gold-lt));
-  box-shadow: 0 0 8px var(--gold-dim);
-  transition: width 0.55s ease; z-index: 300;
-}
-#counter {
-  position: fixed; bottom: 2rem; right: 2rem; z-index: 200;
-  font-size: 0.62rem; letter-spacing: 0.18em; color: var(--text3); font-weight: 300;
-}
-#nav-dots {
-  position: fixed; right: 1.5rem; top: 50%; transform: translateY(-50%);
-  display: flex; flex-direction: column; gap: 0.55rem; z-index: 200;
-}
-.nd {
-  width: 3px; height: 3px; border-radius: 2px;
-  background: var(--text3); cursor: pointer; transition: all 0.3s ease;
-}
-.nd.on { background: var(--gold); height: 18px; }
-.arr {
-  position: fixed; bottom: 1.6rem; z-index: 200;
-  width: 34px; height: 34px; border-radius: 50%;
-  border: 1px solid var(--border); background: var(--card);
-  color: var(--text2); display: flex; align-items: center; justify-content: center;
-  font-size: 13px; cursor: pointer; transition: all 0.3s ease;
-  box-shadow: var(--shadow);
-}
-.arr:hover { border-color: var(--gold); color: var(--gold); }
-#arr-prev { left: calc(50% - 48px); }
-#arr-next { left: calc(50% + 14px); }
+.rule-gold { width: 32px; height: 1px; background: var(--gold); margin-bottom: 1.2rem; }
+.d2 { font-size: clamp(2rem,4vw,3.5rem); font-weight: 700; letter-spacing: -.025em; line-height: 1.08; }
+.d3 { font-size: clamp(1.5rem,3vw,2.6rem); font-weight: 700; letter-spacing: -.022em; line-height: 1.1; }
+.body { font-size: clamp(.8rem,1.25vw,.9rem); font-weight: 300; line-height: 1.82; color: var(--ink2); }
+.body strong { color: var(--ink); font-weight: 600; }
+.body .hi { color: var(--gold); }
 
-/* ===================== SHARED COMPONENTS ===================== */
-.eyebrow {
-  font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase;
-  color: var(--gold); font-weight: 500; margin-bottom: 0.9rem; display: block;
-}
-.gold-bar { width: 36px; height: 1px; background: var(--gold); margin-bottom: 1.4rem; }
-.card {
-  background: var(--card); border: 1px solid var(--border);
-  border-radius: 10px; padding: 1.4rem 1.8rem;
-  box-shadow: var(--shadow);
-  transition: all 0.35s ease;
-}
-.card:hover {
-  background: var(--card-hover); border-color: var(--border-gold);
-  transform: translateY(-2px); box-shadow: var(--shadow-lg);
-}
+/* ─── BADGE ──────────────────────────────────────────────── */
 .badge {
-  display: inline-flex; font-size: 0.62rem; letter-spacing: 0.1em;
-  text-transform: uppercase; padding: 0.35rem 0.85rem;
-  border: 1px solid var(--border); border-radius: 100px;
-  color: var(--text2); font-weight: 400; background: var(--card);
-  transition: all 0.3s ease;
+  display: inline-flex; font-size: .6rem; letter-spacing: .1em; text-transform: uppercase;
+  font-weight: 500; padding: .32rem .82rem;
+  border: 1px solid var(--rule); border-radius: 100px;
+  background: var(--white); color: var(--ink2);
+  box-shadow: var(--shadow-sm); transition: all .3s ease;
 }
-.badge:hover { border-color: var(--gold); color: var(--gold); }
-.badge.g { border-color: var(--border-gold); color: var(--gold); background: var(--gold-bg); }
-.h1 { font-size: clamp(2.2rem,5vw,4.4rem); font-weight: 700; letter-spacing: -0.025em; line-height: 1.08; }
-.h2 { font-size: clamp(1.8rem,3.8vw,3.4rem); font-weight: 700; letter-spacing: -0.025em; line-height: 1.1; }
-.serif-i { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 300; }
-.body { font-size: clamp(0.8rem,1.3vw,0.9rem); font-weight: 300; line-height: 1.8; color: var(--text2); }
+.badge:hover { border-color: var(--gold-line); color: var(--gold); }
+.badge.g { border-color: var(--gold-line); color: var(--gold); background: var(--gold-tint); }
 
-/* ===================== SLIDE 1 — HERO ===================== */
-#s1 .s-bg {
-  background:
-    radial-gradient(ellipse 70% 60% at 80% 50%, rgba(184,146,58,0.08) 0%, transparent 60%),
-    radial-gradient(ellipse 50% 60% at 10% 20%, rgba(184,146,58,0.05) 0%, transparent 55%),
-    var(--bg);
-}
-#s1 .grid-bg {
+/* ─── BG HELPERS ─────────────────────────────────────────── */
+.bg-grid {
   position: absolute; inset: 0;
   background-image:
-    linear-gradient(rgba(24,21,15,0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(24,21,15,0.04) 1px, transparent 1px);
-  background-size: 72px 72px;
-  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 75%);
+    linear-gradient(rgba(23,20,13,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23,20,13,.04) 1px, transparent 1px);
+  background-size: 68px 68px;
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 20%, transparent 70%);
 }
-#s1 .orb {
-  position: absolute; width: 480px; height: 480px; border-radius: 50%;
-  background: radial-gradient(circle, rgba(184,146,58,0.07) 0%, transparent 70%);
-  right: 2%; top: 50%; transform: translateY(-50%);
-  animation: orbFloat 7s ease-in-out infinite;
+.bg-orb {
+  position: absolute; border-radius: 50%;
+  background: radial-gradient(circle, rgba(182,144,46,.08) 0%, transparent 70%);
 }
-@keyframes orbFloat {
-  0%,100% { transform: translateY(-50%) scale(1); }
-  50%      { transform: translateY(-54%) scale(1.04); }
-}
-#s1 .hero-sub {
-  font-size: clamp(0.82rem,1.4vw,0.95rem); font-weight: 300; line-height: 1.8;
-  color: var(--text2); max-width: 500px; margin-bottom: 2.2rem;
-}
-#s1 .badges { display: flex; gap: 0.65rem; flex-wrap: wrap; }
-#s1 .scroll-hint {
-  position: absolute; bottom: 1rem; left: 0; right: 0;
-  display: flex; justify-content: center;
-}
-#s1 .sh-line {
-  width: 1px; height: 40px;
-  background: linear-gradient(to bottom, transparent, var(--gold-dim));
-  animation: shPulse 2.2s ease-in-out infinite;
-}
-@keyframes shPulse { 0%,100% { opacity: 0.3; } 50% { opacity: 0.9; } }
 
-/* ===================== SLIDE 2 — POSITIONING ===================== */
-#s2 .s-bg { background: var(--bg2); }
-#s2 .s2-cards {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem;
-  max-width: 820px; margin-top: 2rem;
-}
-#s2 .pc {
-  background: var(--card); border: 1px solid var(--border);
-  border-radius: 10px; padding: 1.4rem 1.8rem;
-  box-shadow: var(--shadow); transition: all 0.4s ease;
-}
-#s2 .pc:hover {
-  background: var(--card-hover); border-color: var(--border-gold);
-  transform: translateY(-3px); box-shadow: var(--shadow-lg);
-}
-#s2 .pc-n { font-size: 0.58rem; letter-spacing: 0.2em; color: var(--gold); font-weight: 500; margin-bottom: 0.45rem; text-transform: uppercase; }
-#s2 .pc-t { font-size: 0.9rem; font-weight: 600; margin-bottom: 0.35rem; }
-#s2 .pc-d { font-size: 0.73rem; color: var(--text2); font-weight: 300; line-height: 1.55; }
+/* ═══ SLIDE 1 — HERO ════════════════════════════════════════ */
+#s1 .s-bg { background: var(--ivory); }
+#s1 .bg-orb { width: 480px; height: 480px; right: -4%; top: 50%; transform: translateY(-50%); animation: ob 7s ease-in-out infinite; }
+@keyframes ob { 0%,100%{transform:translateY(-50%) scale(1)} 50%{transform:translateY(-54%) scale(1.04)} }
 
-/* ===================== SLIDE 3 — ABOUT ===================== */
-#s3 .s-bg {
-  background:
-    radial-gradient(ellipse 50% 70% at 95% 50%, rgba(184,146,58,0.07) 0%, transparent 55%),
-    var(--bg);
-}
-#s3 .big-S {
+#s1 .hero-h {
   font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(9rem,16vw,15rem); font-weight: 300; line-height: 0.82;
-  color: rgba(184,146,58,0.12); letter-spacing: -0.05em; user-select: none;
+  font-size: clamp(2.8rem,6vw,5.6rem);
+  font-weight: 300; font-style: italic; line-height: 1.04;
+  letter-spacing: -.015em; margin-bottom: .55rem;
 }
-#s3 .name-block { padding-left: 0.5rem; margin-top: -0.5rem; }
-#s3 .nf { font-size: clamp(1.8rem,3vw,2.8rem); font-weight: 700; letter-spacing: -0.025em; line-height: 1; }
-#s3 .nl { font-size: clamp(1.8rem,3vw,2.8rem); font-weight: 200; letter-spacing: -0.025em; color: var(--text2); }
-#s3 .nt { font-size: 0.6rem; letter-spacing: 0.18em; color: var(--gold); text-transform: uppercase; font-weight: 500; margin-top: 0.8rem; }
-#s3 .traits { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.4rem; }
-
-/* ===================== SLIDE 4 — ITALIAN SEA GROUP ===================== */
-#s4 .s-bg {
-  background:
-    radial-gradient(ellipse 55% 50% at 92% 55%, rgba(184,146,58,0.07) 0%, transparent 55%),
-    var(--bg2);
-}
-#s4 .brand-list { list-style: none; margin-top: 1.2rem; }
-#s4 .bi {
-  display: flex; align-items: center; gap: 1rem;
-  padding: 0.65rem 0; border-bottom: 1px solid var(--border);
-  font-size: 0.78rem; color: var(--text2); font-weight: 300; letter-spacing: 0.04em;
-  transition: all 0.3s ease; cursor: default;
-}
-#s4 .bi:hover { color: var(--text); padding-left: 0.5rem; }
-#s4 .bi::before { content: ''; width: 4px; height: 4px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
-#s4 .focus-col { display: flex; flex-direction: column; gap: 0.65rem; }
-#s4 .fi {
-  background: var(--card); border: 1px solid var(--border);
-  border-left: 2px solid var(--gold);
-  border-radius: 0 8px 8px 0; padding: 0.82rem 1.2rem;
-  font-size: 0.76rem; color: var(--text2); font-weight: 300;
-  box-shadow: var(--shadow); transition: all 0.3s ease;
-}
-#s4 .fi:hover { background: var(--gold-bg); color: var(--text); border-color: var(--border-gold); border-left-color: var(--gold); }
-
-/* ===================== SLIDE 5 — TECNOMAR × LAMBORGHINI ===================== */
-#s5 .s-bg {
-  background:
-    radial-gradient(ellipse 90% 55% at 50% 105%, rgba(184,146,58,0.12) 0%, transparent 55%),
-    radial-gradient(ellipse 60% 40% at 50% 50%, rgba(184,146,58,0.05) 0%, transparent 60%),
-    var(--bg3);
-}
-#s5 .lambo-grid {
-  position: absolute; inset: 0;
-  background-image:
-    linear-gradient(rgba(24,21,15,0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(24,21,15,0.04) 1px, transparent 1px);
-  background-size: 60px 60px;
-  mask-image: radial-gradient(ellipse at 50% 90%, black 10%, transparent 55%);
-}
-#s5 .collab-tag { font-size: 0.58rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--text3); margin-bottom: 1.4rem; }
-#s5 .lambo-h { font-size: clamp(2.8rem,7vw,6rem); font-weight: 900; letter-spacing: -0.045em; line-height: 0.92; text-transform: uppercase; margin-bottom: 0.6rem; color: var(--text); }
-#s5 .lambo-h .x { color: var(--gold); }
-#s5 .lambo-sub { font-family: 'Cormorant Garamond', serif; font-size: clamp(1rem,2vw,1.7rem); font-style: italic; color: var(--text2); font-weight: 300; margin-bottom: 2.5rem; }
-#s5 .stats { display: flex; justify-content: center; gap: 3.5rem; margin-bottom: 2.2rem; }
-#s5 .stat-n { font-size: clamp(1.5rem,3vw,2.8rem); font-weight: 700; color: var(--gold); letter-spacing: -0.02em; display: block; }
-#s5 .stat-l { font-size: 0.6rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text3); font-weight: 300; }
-#s5 .l-tags { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.6rem; }
-
-/* ===================== SLIDE 6 — PULINA ===================== */
-#s6 .s-bg {
-  background:
-    radial-gradient(ellipse 55% 60% at 10% 45%, rgba(184,146,58,0.05) 0%, transparent 55%),
-    var(--bg);
-}
-#s6 .pulina-cards { display: flex; flex-direction: column; gap: 0.85rem; }
-#s6 .pcard { background: var(--card); border: 1px solid var(--border); border-radius: 9px; padding: 1.1rem 1.4rem; box-shadow: var(--shadow); transition: all 0.3s ease; }
-#s6 .pcard:hover { border-color: var(--border-gold); background: var(--gold-bg); box-shadow: var(--shadow-lg); }
-#s6 .pcard-t { font-size: 0.68rem; font-weight: 600; color: var(--gold); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.25rem; }
-#s6 .pcard-b { font-size: 0.75rem; color: var(--text2); font-weight: 300; line-height: 1.55; }
-#s6 .alist { list-style: none; margin-top: 1.6rem; }
-#s6 .alist li { display: flex; align-items: center; gap: 0.8rem; padding: 0.45rem 0; font-size: 0.78rem; color: var(--text2); font-weight: 300; }
-#s6 .alist li::before { content: '—'; color: var(--gold); font-size: 0.68rem; }
-
-/* ===================== SLIDE 7 — AI SYSTEMS ===================== */
-#s7 .s-bg {
-  background:
-    radial-gradient(ellipse 70% 70% at 50% 50%, rgba(58,111,168,0.05) 0%, transparent 60%),
-    radial-gradient(ellipse 45% 40% at 85% 25%, rgba(184,146,58,0.06) 0%, transparent 55%),
-    var(--bg2);
-}
-#s7 .nd-wrap { position: relative; width: 100%; height: 360px; }
-#s7 .nd-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-#s7 .tool-list { display: flex; flex-direction: column; gap: 0.72rem; }
-#s7 .titem { display: flex; align-items: center; gap: 1rem; background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 0.82rem 1.15rem; box-shadow: var(--shadow); transition: all 0.3s ease; }
-#s7 .titem:hover { border-color: var(--border-gold); background: var(--gold-bg); }
-#s7 .t-ico { width: 30px; height: 30px; border-radius: 7px; background: rgba(58,111,168,0.1); border: 1px solid rgba(58,111,168,0.2); display: flex; align-items: center; justify-content: center; font-size: 0.68rem; color: var(--blue); font-weight: 700; flex-shrink: 0; }
-#s7 .t-ico.g { background: var(--gold-bg); border-color: var(--border-gold); color: var(--gold); }
-#s7 .t-name { font-size: 0.83rem; font-weight: 500; }
-#s7 .t-desc { font-size: 0.7rem; color: var(--text2); font-weight: 300; margin-top: 1px; }
-
-/* ===================== SLIDE 8 — DIGITAL PRODUCTS ===================== */
-#s8 .s-bg {
-  background:
-    radial-gradient(ellipse 65% 40% at 50% -5%, rgba(184,146,58,0.07) 0%, transparent 55%),
-    var(--bg);
-}
-#s8 .pg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.85rem; width: 100%; }
-#s8 .pcard {
-  background: var(--card); border: 1px solid var(--border); border-radius: 11px;
-  padding: 1.4rem 1.5rem; position: relative; overflow: hidden;
-  box-shadow: var(--shadow); transition: all 0.4s ease;
-}
-#s8 .pcard::after {
-  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1.5px;
-  background: linear-gradient(90deg, transparent, var(--gold), transparent);
-  opacity: 0; transition: opacity 0.3s ease;
-}
-#s8 .pcard:hover::after { opacity: 1; }
-#s8 .pcard:hover { border-color: var(--border-gold); transform: translateY(-4px); box-shadow: var(--shadow-lg); }
-#s8 .p-num { font-size: 2.2rem; font-weight: 800; color: rgba(184,146,58,0.15); letter-spacing: -0.05em; line-height: 1; margin-bottom: 0.65rem; }
-#s8 .p-title { font-size: 0.83rem; font-weight: 600; margin-bottom: 0.4rem; }
-#s8 .p-desc { font-size: 0.71rem; color: var(--text2); line-height: 1.6; font-weight: 300; }
-
-/* ===================== SLIDE 9 — CAPABILITY STACK ===================== */
-#s9 .s-bg {
-  background:
-    radial-gradient(ellipse 80% 80% at 50% 50%, rgba(184,146,58,0.05) 0%, transparent 70%),
-    var(--bg2);
-}
-#s9 .cap-wrap { display: flex; flex-wrap: wrap; gap: 0.65rem; justify-content: center; max-width: 900px; }
-#s9 .cc {
-  background: var(--card); border: 1px solid var(--border);
-  border-radius: 7px; padding: 0.62rem 1.05rem;
-  font-size: 0.73rem; font-weight: 500; letter-spacing: 0.03em;
-  color: var(--text2); cursor: default;
-  box-shadow: var(--shadow);
-  transition: all 0.3s ease;
-}
-#s9 .cc:hover {
-  background: var(--gold-bg); border-color: var(--border-gold);
-  color: var(--gold); transform: translateY(-4px) scale(1.02);
-  box-shadow: var(--shadow-lg);
-}
-#s9 .cc:nth-child(1)  { animation: cf 4.2s 0.0s ease-in-out infinite; }
-#s9 .cc:nth-child(2)  { animation: cf 4.8s 0.3s ease-in-out infinite; }
-#s9 .cc:nth-child(3)  { animation: cf 4.5s 0.6s ease-in-out infinite; }
-#s9 .cc:nth-child(4)  { animation: cf 5.0s 0.9s ease-in-out infinite; }
-#s9 .cc:nth-child(5)  { animation: cf 4.3s 1.2s ease-in-out infinite; }
-#s9 .cc:nth-child(6)  { animation: cf 4.7s 0.4s ease-in-out infinite; }
-#s9 .cc:nth-child(7)  { animation: cf 5.1s 0.7s ease-in-out infinite; }
-#s9 .cc:nth-child(8)  { animation: cf 4.4s 1.0s ease-in-out infinite; }
-#s9 .cc:nth-child(9)  { animation: cf 4.9s 0.2s ease-in-out infinite; }
-#s9 .cc:nth-child(10) { animation: cf 4.6s 0.5s ease-in-out infinite; }
-#s9 .cc:nth-child(11) { animation: cf 5.2s 0.8s ease-in-out infinite; }
-#s9 .cc:nth-child(12) { animation: cf 4.3s 1.1s ease-in-out infinite; }
-#s9 .cc:nth-child(13) { animation: cf 4.7s 0.3s ease-in-out infinite; }
-#s9 .cc:nth-child(14) { animation: cf 5.0s 0.6s ease-in-out infinite; }
-#s9 .cc:nth-child(15) { animation: cf 4.4s 0.9s ease-in-out infinite; }
-#s9 .cc:nth-child(16) { animation: cf 4.8s 1.3s ease-in-out infinite; }
-#s9 .cc:nth-child(17) { animation: cf 5.1s 0.1s ease-in-out infinite; }
-#s9 .cc:nth-child(18) { animation: cf 4.5s 0.4s ease-in-out infinite; }
-@keyframes cf { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
-
-/* ===================== SLIDE 10 — PHILOSOPHY ===================== */
-#s10 .s-bg {
-  background:
-    linear-gradient(150deg, var(--bg) 0%, var(--bg2) 100%);
-}
-#s10 .q-wrap { max-width: 720px; margin: 0 auto; }
-#s10 .qm {
+#s1 .hero-h em { font-style: normal; color: var(--gold); }
+#s1 .hero-sub  { font-size: clamp(.78rem,1.3vw,.9rem); font-weight: 300; line-height: 1.82; color: var(--ink2); max-width: 480px; margin-bottom: 2rem; }
+#s1 .badges    { display: flex; gap: .6rem; flex-wrap: wrap; }
+#s1 .monogram  {
+  position: absolute; right: 0; top: 50%; transform: translateY(-50%);
   font-family: 'Cormorant Garamond', serif;
-  font-size: 7rem; line-height: 0.45; font-weight: 300;
-  color: rgba(184,146,58,0.2); margin-bottom: 1.8rem; display: block;
+  font-size: clamp(14rem,28vw,26rem); font-weight: 300; font-style: italic;
+  color: rgba(182,144,46,.07); line-height: 1; user-select: none; pointer-events: none;
 }
-#s10 .q-area { position: relative; min-height: 180px; display: flex; align-items: center; justify-content: center; }
-#s10 .q {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(1.4rem,2.6vw,2.3rem); font-weight: 400; font-style: italic;
-  line-height: 1.55; color: var(--text);
-  opacity: 0; position: absolute; top: 0; left: 0; right: 0;
-  transition: opacity 0.7s ease; text-align: center;
-}
-#s10 .q.on { opacity: 1; position: relative; }
-#s10 .qdots { display: flex; justify-content: center; gap: 0.5rem; margin-top: 2rem; }
-#s10 .qd { width: 4px; height: 4px; border-radius: 50%; background: var(--text3); cursor: pointer; transition: all 0.3s ease; }
-#s10 .qd.on { background: var(--gold); width: 18px; border-radius: 2px; }
+#s1 .scroll-cue { position: absolute; bottom: 1.2rem; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; gap: .3rem; }
+#s1 .sc-label   { font-size: .52rem; letter-spacing: .2em; text-transform: uppercase; color: var(--ink3); }
+#s1 .sc-line    { width: 1px; height: 36px; background: linear-gradient(to bottom, transparent, var(--gold-line)); animation: scl 2s ease-in-out infinite; }
+@keyframes scl { 0%,100%{opacity:.3} 50%{opacity:.9} }
 
-/* ===================== SLIDE 11 — FUTURE VISION ===================== */
-#s11 .s-bg {
-  background:
-    radial-gradient(ellipse 60% 60% at 20% 50%, rgba(184,146,58,0.07) 0%, transparent 60%),
-    radial-gradient(ellipse 50% 70% at 85% 40%, rgba(58,111,168,0.04) 0%, transparent 60%),
-    var(--bg2);
-}
-#s11 .pillars { display: flex; flex-direction: column; gap: 1.15rem; }
-#s11 .pillar { display: flex; align-items: flex-start; gap: 0.9rem; }
-#s11 .pl { width: 2px; min-height: 48px; align-self: stretch; flex-shrink: 0; background: linear-gradient(to bottom, var(--gold), transparent); }
-#s11 .ph4 { font-size: 0.82rem; font-weight: 600; margin-bottom: 0.2rem; }
-#s11 .pp { font-size: 0.71rem; color: var(--text2); font-weight: 300; line-height: 1.55; }
+/* ═══ SLIDE 2 — POSITIONING ════════════════════════════════ */
+#s2 .s-bg { background: var(--ivory2); }
+#s2 .big-serif { font-family:'Cormorant Garamond',serif; font-size:clamp(1.4rem,2.8vw,2.4rem); font-style:italic; font-weight:300; color:var(--gold); margin-bottom:2rem; }
+#s2 .g4 { display:grid; grid-template-columns:1fr 1fr; gap:.85rem; max-width:800px; }
+#s2 .pc { background:var(--white); border:1px solid var(--rule); border-radius:var(--r); padding:1.3rem 1.6rem; box-shadow:var(--shadow-sm); transition:all .35s ease; }
+#s2 .pc:hover { border-color:var(--gold-line); box-shadow:var(--shadow-lg); transform:translateY(-2px); }
+#s2 .pn { font-size:.56rem; letter-spacing:.2em; color:var(--gold); font-weight:500; text-transform:uppercase; margin-bottom:.4rem; }
+#s2 .pt { font-size:.88rem; font-weight:600; margin-bottom:.3rem; }
+#s2 .pd { font-size:.72rem; color:var(--ink2); font-weight:300; line-height:1.58; }
 
-/* ===================== SLIDE 12 — CTA ===================== */
-#s12 .s-bg {
-  background:
-    radial-gradient(ellipse 80% 60% at 50% 50%, rgba(184,146,58,0.09) 0%, transparent 60%),
-    radial-gradient(ellipse 40% 50% at 15% 85%, rgba(184,146,58,0.05) 0%, transparent 55%),
-    var(--bg3);
-}
-#s12 .cta-sub {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(1rem,2vw,1.55rem); font-style: italic;
-  color: var(--text2); font-weight: 300; line-height: 1.6; margin-bottom: 3rem;
-}
-#s12 .btns { display: flex; justify-content: center; gap: 0.9rem; flex-wrap: wrap; }
-.btn-p {
-  background: linear-gradient(135deg, var(--gold), var(--gold-lt));
-  color: #ffffff; border: none; border-radius: 100px;
-  padding: 0.82rem 2rem; font-size: 0.75rem; font-weight: 700;
-  letter-spacing: 0.09em; text-transform: uppercase; cursor: pointer;
-  font-family: 'Inter Tight', sans-serif; transition: all 0.3s ease;
-  box-shadow: 0 4px 20px rgba(184,146,58,0.3);
-}
-.btn-p:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(184,146,58,0.4); }
-.btn-s {
-  background: var(--card); color: var(--text2); border: 1px solid var(--border);
-  border-radius: 100px; padding: 0.82rem 2rem;
-  font-size: 0.75rem; font-weight: 500; letter-spacing: 0.09em;
-  text-transform: uppercase; cursor: pointer;
-  font-family: 'Inter Tight', sans-serif; transition: all 0.3s ease;
-  box-shadow: var(--shadow);
-}
-.btn-s:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); box-shadow: var(--shadow-lg); }
-#s12 .sig { display: flex; align-items: center; justify-content: center; gap: 0.8rem; margin-top: 3rem; }
-#s12 .sig-d { width: 5px; height: 5px; border-radius: 50%; background: var(--gold-dim); }
-#s12 .sig-t { font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text3); }
+/* ═══ SLIDE 3 — ABOUT ══════════════════════════════════════ */
+#s3 .s-bg { background:var(--ivory); }
+#s3 .bg-orb { width:360px; height:360px; right:0; top:50%; transform:translateY(-50%); opacity:.7; }
+#s3 .big-i { font-family:'Cormorant Garamond',serif; font-size:clamp(9rem,17vw,16rem); font-weight:300; line-height:.8; color:rgba(182,144,46,.11); letter-spacing:-.05em; user-select:none; }
+#s3 .nf    { font-size:clamp(1.9rem,3.2vw,3rem); font-weight:700; letter-spacing:-.025em; line-height:1.02; }
+#s3 .nl    { font-size:clamp(1.9rem,3.2vw,3rem); font-weight:200; letter-spacing:-.025em; color:var(--ink2); }
+#s3 .nt    { font-size:.58rem; letter-spacing:.18em; color:var(--gold); text-transform:uppercase; font-weight:500; margin-top:.7rem; display:block; }
+#s3 .traits { display:flex; flex-wrap:wrap; gap:.45rem; margin-top:1.4rem; }
 
-/* ===================== RESPONSIVE ===================== */
-@media (max-width: 820px) {
-  .grid2, .grid2-r { grid-template-columns: 1fr; gap: 2rem; }
-  #s8 .pg { grid-template-columns: repeat(2,1fr); }
-  #s5 .stats { gap: 2rem; }
-  #nav-dots, .site-logo { display: none; }
-  #counter { bottom: 3.8rem; right: 1rem; }
-  #arr-prev { left: calc(50% - 44px); }
-  #arr-next { left: calc(50% + 10px); }
+/* ═══ SLIDE 4 — ITALIAN SEA GROUP ══════════════════════════ */
+#s4 .s-bg { background:var(--ivory2); }
+#s4 .brand-list { list-style:none; margin-top:1.1rem; }
+#s4 .bi { display:flex; align-items:center; gap:.9rem; padding:.6rem 0; border-bottom:1px solid var(--rule); font-size:.76rem; color:var(--ink2); font-weight:300; letter-spacing:.03em; transition:all .25s ease; cursor:default; }
+#s4 .bi:hover { color:var(--ink); padding-left:.45rem; }
+#s4 .bi::before { content:''; width:4px; height:4px; border-radius:50%; background:var(--gold); flex-shrink:0; }
+#s4 .focus-list { display:flex; flex-direction:column; gap:.6rem; }
+#s4 .fi { background:var(--white); border:1px solid var(--rule); border-left:2px solid var(--gold); border-radius:0 8px 8px 0; padding:.8rem 1.15rem; font-size:.75rem; color:var(--ink2); font-weight:300; box-shadow:var(--shadow-sm); transition:all .25s ease; }
+#s4 .fi:hover { background:var(--gold-tint); color:var(--ink); }
+
+/* ═══ SLIDE 5 — TECNOMAR × LAMBORGHINI ═════════════════════ */
+#s5 .s-bg { background:var(--ivory3); }
+#s5 .bg-grid { mask-image:radial-gradient(ellipse at 50% 90%, black 10%, transparent 55%); }
+#s5 .collab-tag { font-size:.56rem; letter-spacing:.28em; text-transform:uppercase; color:var(--ink3); margin-bottom:1.4rem; display:block; }
+#s5 .big-x { font-family:'Cormorant Garamond',serif; font-size:clamp(3rem,8vw,7rem); font-weight:300; line-height:.9; letter-spacing:-.04em; text-transform:uppercase; }
+#s5 .big-x .x { color:var(--gold); font-style:italic; }
+#s5 .lambo-sub { font-family:'Cormorant Garamond',serif; font-size:clamp(1rem,2vw,1.65rem); font-style:italic; font-weight:300; color:var(--ink2); margin-bottom:2.5rem; }
+#s5 .stats { display:flex; justify-content:center; gap:3.5rem; margin-bottom:2rem; }
+#s5 .sn { font-size:clamp(1.6rem,3.2vw,2.8rem); font-weight:700; color:var(--gold); letter-spacing:-.02em; display:block; }
+#s5 .sl { font-size:.58rem; letter-spacing:.15em; text-transform:uppercase; color:var(--ink3); }
+#s5 .tags { display:flex; justify-content:center; flex-wrap:wrap; gap:.55rem; }
+
+/* ═══ SLIDE 6 — PULINA ═════════════════════════════════════ */
+#s6 .s-bg { background:var(--ivory); }
+#s6 .bg-orb { width:300px; height:300px; left:-2%; top:40%; opacity:.7; }
+#s6 .p-cards { display:flex; flex-direction:column; gap:.82rem; }
+#s6 .pc { background:var(--white); border:1px solid var(--rule); border-radius:var(--r); padding:1rem 1.35rem; box-shadow:var(--shadow-sm); transition:all .3s ease; }
+#s6 .pc:hover { border-color:var(--gold-line); background:var(--gold-tint); }
+#s6 .pct { font-size:.66rem; font-weight:600; color:var(--gold); letter-spacing:.08em; text-transform:uppercase; margin-bottom:.22rem; }
+#s6 .pcb { font-size:.74rem; color:var(--ink2); font-weight:300; line-height:1.55; }
+#s6 .alist { list-style:none; margin-top:1.5rem; }
+#s6 .alist li { display:flex; align-items:center; gap:.75rem; padding:.42rem 0; font-size:.77rem; color:var(--ink2); font-weight:300; }
+#s6 .alist li::before { content:''; width:16px; height:1px; background:var(--gold); flex-shrink:0; }
+
+/* ═══ SLIDE 7 — AI SYSTEMS ═════════════════════════════════ */
+#s7 .s-bg { background:var(--ivory2); }
+#s7 .tool-list { display:flex; flex-direction:column; gap:.7rem; }
+#s7 .titem { display:flex; align-items:center; gap:.95rem; background:var(--white); border:1px solid var(--rule); border-radius:8px; padding:.82rem 1.1rem; box-shadow:var(--shadow-sm); transition:all .3s ease; }
+#s7 .titem:hover { border-color:var(--gold-line); background:var(--gold-tint); }
+#s7 .tico { width:30px; height:30px; border-radius:7px; border:1px solid var(--rule); display:flex; align-items:center; justify-content:center; font-size:.66rem; font-weight:700; flex-shrink:0; background:var(--ivory2); transition:all .3s ease; }
+#s7 .titem:hover .tico { border-color:var(--gold-line); color:var(--gold); background:var(--gold-tint); }
+#s7 .tn { font-size:.83rem; font-weight:500; }
+#s7 .td { font-size:.7rem; color:var(--ink2); font-weight:300; margin-top:1px; }
+#s7 .node-wrap { position:relative; width:100%; height:340px; }
+#s7 .node-svg  { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+
+/* ═══ SLIDE 8 — DIGITAL PRODUCTS ═══════════════════════════ */
+#s8 .s-bg { background:var(--ivory); }
+#s8 .pg { display:grid; grid-template-columns:repeat(3,1fr); gap:.82rem; width:100%; }
+#s8 .pcard { background:var(--white); border:1px solid var(--rule); border-radius:var(--r); padding:1.35rem 1.4rem; position:relative; overflow:hidden; box-shadow:var(--shadow-sm); transition:all .4s ease; }
+#s8 .pcard::after { content:''; position:absolute; top:0; left:0; right:0; height:1.5px; background:linear-gradient(90deg,transparent,var(--gold),transparent); opacity:0; transition:opacity .3s; }
+#s8 .pcard:hover::after { opacity:1; }
+#s8 .pcard:hover { border-color:var(--gold-line); transform:translateY(-3px); box-shadow:var(--shadow-lg); }
+#s8 .pn { font-size:2rem; font-weight:800; color:rgba(182,144,46,.13); letter-spacing:-.05em; line-height:1; margin-bottom:.6rem; }
+#s8 .pt { font-size:.82rem; font-weight:600; margin-bottom:.38rem; }
+#s8 .pd { font-size:.7rem; color:var(--ink2); line-height:1.6; font-weight:300; }
+
+/* ═══ SLIDE 9 — CAPABILITIES ═══════════════════════════════ */
+#s9 .s-bg { background:var(--ivory2); }
+#s9 .cap-cloud { display:flex; flex-wrap:wrap; gap:.62rem; justify-content:center; max-width:880px; }
+#s9 .cc { background:var(--white); border:1px solid var(--rule); border-radius:7px; padding:.6rem 1rem; font-size:.72rem; font-weight:500; letter-spacing:.03em; color:var(--ink2); box-shadow:var(--shadow-sm); cursor:default; transition:all .3s ease; }
+#s9 .cc:hover { background:var(--gold-tint); border-color:var(--gold-line); color:var(--gold); transform:translateY(-4px); box-shadow:var(--shadow-lg); }
+#s9 .cc:nth-child(1)  { animation:cf 4.2s .00s ease-in-out infinite; }
+#s9 .cc:nth-child(2)  { animation:cf 4.8s .30s ease-in-out infinite; }
+#s9 .cc:nth-child(3)  { animation:cf 4.5s .60s ease-in-out infinite; }
+#s9 .cc:nth-child(4)  { animation:cf 5.0s .90s ease-in-out infinite; }
+#s9 .cc:nth-child(5)  { animation:cf 4.3s 1.2s ease-in-out infinite; }
+#s9 .cc:nth-child(6)  { animation:cf 4.7s .40s ease-in-out infinite; }
+#s9 .cc:nth-child(7)  { animation:cf 5.1s .70s ease-in-out infinite; }
+#s9 .cc:nth-child(8)  { animation:cf 4.4s 1.0s ease-in-out infinite; }
+#s9 .cc:nth-child(9)  { animation:cf 4.9s .20s ease-in-out infinite; }
+#s9 .cc:nth-child(10) { animation:cf 4.6s .50s ease-in-out infinite; }
+#s9 .cc:nth-child(11) { animation:cf 5.2s .80s ease-in-out infinite; }
+#s9 .cc:nth-child(12) { animation:cf 4.3s 1.1s ease-in-out infinite; }
+#s9 .cc:nth-child(13) { animation:cf 4.7s .30s ease-in-out infinite; }
+#s9 .cc:nth-child(14) { animation:cf 5.0s .60s ease-in-out infinite; }
+#s9 .cc:nth-child(15) { animation:cf 4.4s .90s ease-in-out infinite; }
+#s9 .cc:nth-child(16) { animation:cf 4.8s 1.3s ease-in-out infinite; }
+#s9 .cc:nth-child(17) { animation:cf 5.1s .10s ease-in-out infinite; }
+#s9 .cc:nth-child(18) { animation:cf 4.5s .40s ease-in-out infinite; }
+@keyframes cf { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-4px)} }
+
+/* ═══ SLIDE 10 — PHILOSOPHY ════════════════════════════════ */
+#s10 .s-bg { background:linear-gradient(150deg, var(--ivory) 0%, var(--ivory2) 100%); }
+#s10 .qwrap { max-width:720px; margin:0 auto; }
+#s10 .open-q { font-family:'Cormorant Garamond',serif; font-size:6rem; line-height:.4; font-weight:300; color:rgba(182,144,46,.18); display:block; margin-bottom:1.6rem; }
+#s10 .q-area { position:relative; min-height:160px; display:flex; align-items:center; justify-content:center; }
+#s10 .q { font-family:'Cormorant Garamond',serif; font-size:clamp(1.5rem,2.8vw,2.4rem); font-weight:400; font-style:italic; line-height:1.5; color:var(--ink); opacity:0; position:absolute; top:0; left:0; right:0; transition:opacity .7s ease; text-align:center; }
+#s10 .q.on { opacity:1; position:relative; }
+#s10 .qdots { display:flex; justify-content:center; gap:.5rem; margin-top:1.8rem; }
+#s10 .qd { width:4px; height:4px; border-radius:50%; background:var(--ink3); cursor:pointer; transition:all .3s ease; }
+#s10 .qd.on { background:var(--gold); width:18px; border-radius:2px; }
+
+/* ═══ SLIDE 11 — VISION ════════════════════════════════════ */
+#s11 .s-bg { background: radial-gradient(ellipse 55% 55% at 18% 50%, rgba(182,144,46,.07) 0%, transparent 60%), var(--ivory2); }
+#s11 .pillars { display:flex; flex-direction:column; gap:1.1rem; }
+#s11 .pillar  { display:flex; align-items:flex-start; gap:.85rem; }
+#s11 .pl { width:1.5px; min-height:46px; align-self:stretch; flex-shrink:0; background:linear-gradient(to bottom, var(--gold), transparent); }
+#s11 .ph { font-size:.82rem; font-weight:600; margin-bottom:.2rem; }
+#s11 .pp { font-size:.71rem; color:var(--ink2); font-weight:300; line-height:1.55; }
+
+/* ═══ SLIDE 12 — CTA ════════════════════════════════════════ */
+#s12 .s-bg { background: radial-gradient(ellipse 75% 55% at 50% 50%, rgba(182,144,46,.09) 0%, transparent 60%), var(--ivory3); }
+#s12 .cta-serif { font-family:'Cormorant Garamond',serif; font-size:clamp(1rem,2vw,1.5rem); font-style:italic; font-weight:300; color:var(--ink2); line-height:1.65; margin-bottom:2.8rem; }
+#s12 .btns { display:flex; justify-content:center; gap:.85rem; flex-wrap:wrap; }
+.btn-gold { background:linear-gradient(135deg,var(--gold),var(--gold2)); color:var(--white); border:none; border-radius:100px; padding:.82rem 2rem; font-size:.74rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; box-shadow:0 4px 20px rgba(182,144,46,.32); transition:all .3s ease; font-family:'Inter Tight',sans-serif; }
+.btn-gold:hover { transform:translateY(-2px); box-shadow:0 8px 32px rgba(182,144,46,.42); }
+.btn-line { background:var(--white); color:var(--ink2); border:1px solid var(--rule); border-radius:100px; padding:.82rem 2rem; font-size:.74rem; font-weight:500; letter-spacing:.1em; text-transform:uppercase; box-shadow:var(--shadow-sm); transition:all .3s ease; font-family:'Inter Tight',sans-serif; }
+.btn-line:hover { border-color:var(--gold-line); color:var(--gold); transform:translateY(-2px); box-shadow:var(--shadow-md); }
+#s12 .sig { display:flex; align-items:center; justify-content:center; gap:.75rem; margin-top:2.8rem; }
+#s12 .sig-d { width:4px; height:4px; border-radius:50%; background:var(--gold-line); }
+#s12 .sig-t { font-size:.58rem; letter-spacing:.18em; text-transform:uppercase; color:var(--ink3); }
+
+/* ─── RESPONSIVE ─────────────────────────────────────────── */
+@media (max-width:820px) {
+  .g2, .g2r { grid-template-columns:1fr; gap:2rem; }
+  #s2 .g4   { grid-template-columns:1fr; }
+  #s8 .pg   { grid-template-columns:repeat(2,1fr); }
+  #s5 .stats { gap:2rem; }
+  #dots { display:none; }
+  .topnav { padding:0 1.2rem; }
+  #slide-name { display:none; }
+  #ap { left:calc(50% - 44px); }
+  #an { left:calc(50% + 10px); }
+  #s1 .monogram { display:none; }
+  .wrap { height:auto; padding:2rem 0; }
 }
-@media (max-width: 520px) { #s8 .pg { grid-template-columns: 1fr; } }
+@media (max-width:520px) { #s8 .pg { grid-template-columns:1fr; } }
 </style>
 </head>
 <body>
 
-<!-- Logo -->
-<div class="site-logo">
-  <span class="logo-name">Signe Putna</span>
-  <span class="logo-role">Strategic Brand Growth</span>
-</div>
+<!-- TOP NAV -->
+<header class="topnav">
+  <div class="logo">
+    <span class="logo-mark">SP</span>
+    <div class="logo-sep"></div>
+    <div>
+      <span class="logo-name">Signe Putna</span>
+      <span class="logo-role">Strategic Brand Growth</span>
+    </div>
+  </div>
+  <div class="nav-right">
+    <span id="slide-name">Intro</span>
+    <span id="slide-num">01 / 12</span>
+  </div>
+</header>
 
 <div id="pb" style="width:8.33%"></div>
-<div id="counter">01 / 12</div>
-<nav id="nav-dots"></nav>
-<button class="arr" id="arr-prev">←</button>
-<button class="arr" id="arr-next">→</button>
+<nav id="dots"></nav>
+<button class="arr" id="ap">←</button>
+<button class="arr" id="an">→</button>
 
-<!-- ======================================================== SLIDES -->
-<div class="slides-wrapper">
+<div class="deck">
 
-<!-- ===== 1 — HERO ===== -->
+<!-- 1 HERO -->
 <section class="slide active" id="s1">
-  <div class="s-bg">
-    <div class="grid-bg"></div>
-    <div class="orb"></div>
+  <div class="s-bg bg-ivory2">
+    <div class="bg-grid"></div>
+    <div class="bg-orb"></div>
   </div>
-  <div class="s-cnt">
-    <div class="gold-bar r"></div>
-    <span class="eyebrow r">Strategic Portfolio — 2025</span>
-    <h1 class="h1 r" style="max-width:700px;margin-bottom:1.4rem;">
-      Strategic Brand Growth<br>For <span style="color:var(--gold);">Luxury</span> And<br>Future-Focused Brands.
+  <span class="monogram">SP</span>
+  <div class="wrap">
+    <div class="rule-gold rv a1"></div>
+    <span class="eye rv a2">Strategic Portfolio — 2025</span>
+    <h1 class="hero-h rv a3">
+      Strategic Brand Growth<br>
+      For <em>Luxury</em> And<br>
+      Future-Focused Brands.
     </h1>
-    <p class="hero-sub r">
-      I work with luxury and future-focused brands on marketing strategy, digital presence,
-      and the systems that make both actually work.
+    <p class="hero-sub rv a4">
+      I work with luxury and future-focused brands on marketing strategy,
+      digital presence, and the systems that make both actually work.
     </p>
-    <div class="badges r">
+    <div class="badges rv a5">
       <span class="badge g">AI-Enhanced</span>
       <span class="badge">Luxury Marketing</span>
       <span class="badge">Strategic Systems</span>
       <span class="badge">Digital Storytelling</span>
     </div>
   </div>
-  <div class="scroll-hint"><div class="sh-line"></div></div>
+  <div class="scroll-cue">
+    <span class="sc-label">Scroll</span>
+    <div class="sc-line"></div>
+  </div>
 </section>
 
-<!-- ===== 2 — POSITIONING ===== -->
+<!-- 2 POSITIONING -->
 <section class="slide" id="s2">
-  <div class="s-bg"></div>
-  <div class="s-cnt">
-    <span class="eyebrow r">Positioning</span>
-    <h2 class="h2 r" style="margin-bottom:0.4rem;">Not A Traditional<br>Marketer.</h2>
-    <p class="serif-i r" style="font-size:clamp(1.1rem,2.2vw,1.8rem);color:var(--gold);margin-bottom:2rem;">
-      A strategic operator for the AI era.
-    </p>
-    <div class="s2-cards r">
-      <div class="pc">
-        <div class="pc-n">01</div>
-        <div class="pc-t">Strategic Operator</div>
-        <div class="pc-d">Systems-level thinking across brand architecture, audience positioning, and full-market execution.</div>
-      </div>
-      <div class="pc">
-        <div class="pc-n">02</div>
-        <div class="pc-t">AI-Enhanced Creative</div>
-        <div class="pc-d">Working with Claude, Lovable.dev, and custom AI workflows to produce more and think faster.</div>
-      </div>
-      <div class="pc">
-        <div class="pc-n">03</div>
-        <div class="pc-t">Luxury Ecosystem Builder</div>
-        <div class="pc-d">A real understanding of how luxury brands work, what their audiences care about, and how to reach them.</div>
-      </div>
-      <div class="pc">
-        <div class="pc-n">04</div>
-        <div class="pc-t">Digital Systems Builder</div>
-        <div class="pc-d">Setting up creator programs, UGC systems, and content structures that actually hold together at scale.</div>
-      </div>
+  <div class="s-bg bg-ivory2"></div>
+  <div class="wrap">
+    <span class="eye rv a1">Positioning</span>
+    <h2 class="d2 rv a2" style="margin-bottom:.35rem;">Not A Traditional<br>Marketer.</h2>
+    <p class="big-serif rv a3">A strategic operator for the AI era.</p>
+    <div class="g4 rv a4">
+      <div class="pc"><div class="pn">01</div><div class="pt">Strategic Operator</div><div class="pd">Systems-level thinking across brand positioning and full-market execution.</div></div>
+      <div class="pc"><div class="pn">02</div><div class="pt">AI-Enhanced Creative</div><div class="pd">Working with Claude, Lovable.dev, and custom AI workflows to produce more and think faster.</div></div>
+      <div class="pc"><div class="pn">03</div><div class="pt">Luxury Brand Specialist</div><div class="pd">A real understanding of how luxury brands work, what their audiences care about, and how to reach them.</div></div>
+      <div class="pc"><div class="pn">04</div><div class="pt">Digital Systems Builder</div><div class="pd">Setting up creator programs, UGC systems, and content structures that hold together at scale.</div></div>
     </div>
   </div>
 </section>
 
-<!-- ===== 3 — ABOUT ===== -->
+<!-- 3 ABOUT -->
 <section class="slide" id="s3">
-  <div class="s-bg"></div>
-  <div class="s-cnt" style="max-width:min(90vw,1100px);width:100%;">
-    <div class="grid2">
+  <div class="s-bg bg-ivory"><div class="bg-orb"></div></div>
+  <div class="wrap" style="max-width:min(90vw,1080px);width:100%;">
+    <div class="g2">
       <div>
-        <div class="big-S r">S</div>
-        <div class="name-block r">
+        <div class="big-i rv a1">S</div>
+        <div style="padding-left:.4rem;margin-top:-.4rem;" class="rv a2">
           <div class="nf">Signe</div>
           <div class="nl">Putna</div>
-          <div class="nt">Strategic Brand Growth Specialist</div>
+          <span class="nt">Strategic Brand Growth Specialist</span>
         </div>
       </div>
       <div>
-        <span class="eyebrow r">Story</span>
-        <p class="body r">
-          I didn't start with a marketing degree. I started with <strong style="color:var(--text);font-weight:600;">curiosity.</strong>
-          A genuine obsession with understanding how perception shapes reality, how
-          <span style="color:var(--gold);">luxury brands hold attention</span>, and how digital systems can change what's possible.
-        </p>
-        <p class="body r" style="margin-top:0.9rem;">
-          Working across <strong style="color:var(--text);font-weight:600;">The Italian Sea Group</strong>, one of the world's leading
-          luxury yacht builders, taught me that marketing at the highest level is
-          <span style="color:var(--gold);">storytelling with intention</span>. Every asset, every campaign, every creator
-          partnership is a deliberate signal to a specific audience.
-        </p>
-        <p class="body r" style="margin-top:0.9rem;">
-          Then AI arrived. And instead of stepping back, I <strong style="color:var(--text);font-weight:600;">leaned in.</strong>
-          Building workflows, exploring vibecoding, designing systems that multiply creative
-          output without losing the thinking behind it.
-        </p>
-        <div class="traits r">
+        <span class="eye rv a2">Story</span>
+        <p class="body rv a3">I didn't start with a marketing degree. I started with <strong>curiosity.</strong> A genuine obsession with understanding how perception shapes reality, how <span class="hi">luxury brands hold attention</span>, and how digital systems can change what's possible.</p>
+        <p class="body rv a4" style="margin-top:.85rem;">Working across <strong>The Italian Sea Group</strong>, one of the world's leading luxury yacht builders, taught me that marketing at the highest level is <span class="hi">storytelling with intention.</span> Every asset, every campaign, every creator partnership is a deliberate signal to a specific audience.</p>
+        <p class="body rv a5" style="margin-top:.85rem;">Then AI arrived. And instead of stepping back, I <strong>leaned in.</strong> Building workflows, exploring vibecoding, designing systems that multiply creative output without losing the thinking behind it.</p>
+        <div class="traits rv a6">
           <span class="badge">Psychology-Driven</span>
           <span class="badge">Systems Thinker</span>
           <span class="badge">Luxury Native</span>
@@ -586,39 +458,29 @@ html, body {
   </div>
 </section>
 
-<!-- ===== 4 — ITALIAN SEA GROUP ===== -->
+<!-- 4 ITALIAN SEA GROUP -->
 <section class="slide" id="s4">
-  <div class="s-bg"></div>
-  <div class="s-cnt" style="max-width:min(90vw,1100px);width:100%;">
-    <div class="grid2-r">
+  <div class="s-bg bg-ivory2"></div>
+  <div class="wrap" style="max-width:min(90vw,1080px);width:100%;">
+    <div class="g2r">
       <div>
-        <span class="eyebrow r">Experience — Featured Work</span>
-        <h2 class="h2 r" style="margin-bottom:0.4rem;">The Italian<br>Sea Group</h2>
-        <p class="serif-i r" style="font-size:clamp(0.9rem,1.7vw,1.3rem);color:var(--text2);margin-bottom:1.2rem;">
-          World-class luxury yacht ecosystem.
-        </p>
-        <p class="body r" style="margin-bottom:1.4rem;">
-          Working across 5 iconic luxury brands within one group.
-          Managing content strategy, creator programs, and making sure each brand
-          shows up consistently and well online.
-        </p>
-        <p style="font-size:0.6rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--text3);margin-bottom:0.6rem;" class="r">Brand Portfolio</p>
-        <ul class="brand-list r">
-          <li class="bi">Tecnomar</li>
-          <li class="bi">Admiral</li>
-          <li class="bi">Perini Navi</li>
-          <li class="bi">Picchiotti</li>
-          <li class="bi">NCA Refit</li>
+        <span class="eye rv a1">Experience — Featured Work</span>
+        <h2 class="d3 rv a2" style="margin-bottom:.4rem;">The Italian<br>Sea Group</h2>
+        <p class="rv a3" style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(.9rem,1.7vw,1.3rem);color:var(--ink2);font-weight:300;margin-bottom:1.1rem;">World-class luxury yacht ecosystem.</p>
+        <p class="body rv a3" style="margin-bottom:1.3rem;">Working across 5 iconic luxury brands within one group. Managing content strategy, creator programs, and making sure each brand shows up consistently and well online.</p>
+        <p style="font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink3);margin-bottom:.55rem;" class="rv a4">Brand Portfolio</p>
+        <ul class="brand-list rv a4">
+          <li class="bi">Tecnomar</li><li class="bi">Admiral</li><li class="bi">Perini Navi</li><li class="bi">Picchiotti</li><li class="bi">NCA Refit</li>
         </ul>
       </div>
-      <div class="r">
-        <p style="font-size:0.6rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--text3);margin-bottom:0.6rem;">Strategic Focus</p>
-        <div class="focus-col">
+      <div class="rv a5">
+        <p style="font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink3);margin-bottom:.55rem;">Strategic Focus</p>
+        <div class="focus-list">
           <div class="fi">UGC Management Systems</div>
           <div class="fi">Influencer Marketing & Creator Coordination</div>
           <div class="fi">Viral Luxury Visibility Campaigns</div>
-          <div class="fi">Cross-Platform Storytelling Architecture</div>
-          <div class="fi">Omni-Presence Digital Ecosystem</div>
+          <div class="fi">Cross-Platform Storytelling</div>
+          <div class="fi">Content Strategy & Omni-Presence</div>
           <div class="fi">Luxury Audience Positioning</div>
           <div class="fi">AI-Enhanced Workflow Integration</div>
         </div>
@@ -627,43 +489,38 @@ html, body {
   </div>
 </section>
 
-<!-- ===== 5 — TECNOMAR × LAMBORGHINI ===== -->
+<!-- 5 TECNOMAR × LAMBORGHINI -->
 <section class="slide" id="s5">
-  <div class="s-bg"><div class="lambo-grid"></div></div>
-  <div class="s-cnt center">
-    <p class="collab-tag r">Featured Collaboration</p>
-    <h2 class="lambo-h r">Tecnomar<br><span class="x">×</span><br>Lamborghini</h2>
-    <p class="lambo-sub r">A digitally amplified luxury collaboration.</p>
-    <div class="stats r">
-      <div><span class="stat-n">5+</span><span class="stat-l">Brand Verticals</span></div>
-      <div><span class="stat-n">2×</span><span class="stat-l">Industries Crossed</span></div>
-      <div><span class="stat-n">∞</span><span class="stat-l">Cultural Impact</span></div>
+  <div class="s-bg bg-ivory3"><div class="bg-grid"></div></div>
+  <div class="wrap mid">
+    <span class="collab-tag rv a1">Featured Collaboration</span>
+    <h2 class="big-x rv a2">Tecnomar<br><span class="x">×</span><br>Lamborghini</h2>
+    <p class="lambo-sub rv a3">A digitally amplified luxury collaboration.</p>
+    <div class="stats rv a4">
+      <div><span class="sn">5+</span><span class="sl">Brand Verticals</span></div>
+      <div><span class="sn">2×</span><span class="sl">Industries Crossed</span></div>
+      <div><span class="sn">∞</span><span class="sl">Cultural Impact</span></div>
     </div>
-    <div class="l-tags r">
+    <div class="tags rv a5">
       <span class="badge g">Viral Visibility</span>
       <span class="badge">Luxury Audience</span>
       <span class="badge">Cross-Industry</span>
       <span class="badge">Brand Heat</span>
       <span class="badge">Social Acceleration</span>
-      <span class="badge">Cultural Relevance</span>
     </div>
   </div>
 </section>
 
-<!-- ===== 6 — PULINA ===== -->
+<!-- 6 PULINA -->
 <section class="slide" id="s6">
-  <div class="s-bg"></div>
-  <div class="s-cnt" style="max-width:min(90vw,1100px);width:100%;">
-    <div class="grid2">
+  <div class="s-bg bg-ivory"><div class="bg-orb"></div></div>
+  <div class="wrap" style="max-width:min(90vw,1080px);width:100%;">
+    <div class="g2">
       <div>
-        <span class="eyebrow r">Experience</span>
-        <h2 class="h2 r" style="margin-bottom:1rem;">Pulina<br>Exclusive<br>Interiors</h2>
-        <p class="body r" style="margin-bottom:0.5rem;">
-          A high-end interior brand where the product speaks for itself.
-          The work was about finding the right way to communicate that online
-          and making sure the right people actually saw it.
-        </p>
-        <ul class="alist r">
+        <span class="eye rv a1">Experience</span>
+        <h2 class="d3 rv a2" style="margin-bottom:.9rem;">Pulina<br>Exclusive<br>Interiors</h2>
+        <p class="body rv a3" style="margin-bottom:.4rem;">A high-end interior brand where the product speaks for itself. The work was about finding the right way to communicate that online and making sure the right people actually saw it.</p>
+        <ul class="alist rv a4">
           <li>Luxury Aesthetics & Design Storytelling</li>
           <li>Premium Perception Engineering</li>
           <li>Visual Refinement Systems</li>
@@ -671,157 +528,134 @@ html, body {
           <li>Ultra-HNW Audience Targeting</li>
         </ul>
       </div>
-      <div class="pulina-cards r">
-        <div class="pcard"><div class="pcard-t">Brand Narrative</div><div class="pcard-b">Taking exceptional craft and turning it into digital content that actually connects with the right people.</div></div>
-        <div class="pcard"><div class="pcard-t">Visual Identity</div><div class="pcard-b">Building visual systems that communicate quality, heritage, and modernity at the same time.</div></div>
-        <div class="pcard"><div class="pcard-t">Audience</div><div class="pcard-b">Getting the brand in front of the right people through the right platforms and the right creators.</div></div>
-        <div class="pcard"><div class="pcard-t">Content Systems</div><div class="pcard-b">Setting up content that stays consistent and on-brand across every channel, without it falling apart.</div></div>
+      <div class="p-cards rv a5">
+        <div class="pc"><div class="pct">Brand Narrative</div><div class="pcb">Taking exceptional craft and turning it into digital content that actually connects with the right people.</div></div>
+        <div class="pc"><div class="pct">Visual Identity</div><div class="pcb">Building visual systems that communicate quality, heritage, and modernity at the same time.</div></div>
+        <div class="pc"><div class="pct">Audience</div><div class="pcb">Getting the brand in front of the right people through the right platforms and the right creators.</div></div>
+        <div class="pc"><div class="pct">Content Systems</div><div class="pcb">Setting up content that stays consistent and on-brand across every channel, without it falling apart.</div></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===== 7 — AI SYSTEMS ===== -->
+<!-- 7 AI SYSTEMS -->
 <section class="slide" id="s7">
-  <div class="s-bg"></div>
-  <div class="s-cnt" style="max-width:min(90vw,1100px);width:100%;">
-    <div class="grid2">
+  <div class="s-bg bg-ivory2"></div>
+  <div class="wrap" style="max-width:min(90vw,1080px);width:100%;">
+    <div class="g2">
       <div>
-        <span class="eyebrow r">Systems & Technology</span>
-        <h2 class="h2 r" style="margin-bottom:1rem;">AI + Systems<br>Thinking</h2>
-        <p class="body r" style="margin-bottom:1.4rem;">
-          Human thinking plus the right tools. AI makes the work sharper and faster.
-          The strategy still has to be right.
-        </p>
-        <div class="tool-list r">
-          <div class="titem"><div class="t-ico g">C</div><div><div class="t-name">Claude Workflows</div><div class="t-desc">Strategic AI conversations, prompt architecture, creative systems</div></div></div>
-          <div class="titem"><div class="t-ico">⌨</div><div><div class="t-name">Vibecoding</div><div class="t-desc">AI-assisted development, rapid prototyping, creative execution</div></div></div>
-          <div class="titem"><div class="t-ico">L</div><div><div class="t-name">Lovable.dev</div><div class="t-desc">Full-stack product building without traditional dev constraints</div></div></div>
-          <div class="titem"><div class="t-ico g">S</div><div><div class="t-name">Synthesise AI</div><div class="t-desc">Scalable digital product systems and educational ecosystems</div></div></div>
-          <div class="titem"><div class="t-ico">G</div><div><div class="t-name">GitHub Pages</div><div class="t-desc">Portfolio deployment, live product delivery, version control</div></div></div>
+        <span class="eye rv a1">Systems & Technology</span>
+        <h2 class="d3 rv a2" style="margin-bottom:.9rem;">AI + Systems<br>Thinking</h2>
+        <p class="body rv a3" style="margin-bottom:1.3rem;">Human thinking plus the right tools. AI makes the work sharper and faster. The strategy still has to be right.</p>
+        <div class="tool-list rv a4">
+          <div class="titem"><div class="tico">C</div><div><div class="tn">Claude Workflows</div><div class="td">Strategic AI conversations, prompt architecture, creative systems</div></div></div>
+          <div class="titem"><div class="tico">⌨</div><div><div class="tn">Vibecoding</div><div class="td">AI-assisted development, rapid prototyping, creative execution</div></div></div>
+          <div class="titem"><div class="tico">L</div><div><div class="tn">Lovable.dev</div><div class="td">Full-stack product building without traditional dev constraints</div></div></div>
+          <div class="titem"><div class="tico">S</div><div><div class="tn">Synthesise AI</div><div class="td">Digital product systems and educational ecosystems</div></div></div>
+          <div class="titem"><div class="tico">G</div><div><div class="tn">GitHub Pages</div><div class="td">Portfolio deployment, live product delivery</div></div></div>
         </div>
       </div>
-      <div class="r">
-        <div class="nd-wrap" id="nodeWrap">
-          <svg class="nd-svg" id="nodeSVG"></svg>
-        </div>
+      <div class="rv a5">
+        <div class="node-wrap" id="nodeWrap"><svg class="node-svg" id="nodeSVG"></svg></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===== 8 — DIGITAL PRODUCTS ===== -->
+<!-- 8 DIGITAL PRODUCTS -->
 <section class="slide" id="s8">
-  <div class="s-bg"></div>
-  <div class="s-cnt" style="max-width:min(90vw,1100px);width:100%;">
-    <span class="eyebrow r">Digital Infrastructure</span>
-    <h2 class="h2 r" style="margin-bottom:2rem;">Turning Knowledge Into<br>Digital Products That Work</h2>
-    <div class="pg r">
-      <div class="pcard"><div class="p-num">01</div><div class="p-title">Creator Programs</div><div class="p-desc">UGC briefs, influencer coordination, and content structures that keep output consistent and on-brand.</div></div>
-      <div class="pcard"><div class="p-num">02</div><div class="p-title">AI Workflow Products</div><div class="p-desc">AI-assisted processes built into repeatable workflows so the work gets done faster without dropping quality.</div></div>
-      <div class="pcard"><div class="p-num">03</div><div class="p-title">Online Courses</div><div class="p-desc">Taking expertise and turning it into structured learning products people can actually buy and use.</div></div>
-      <div class="pcard"><div class="p-num">04</div><div class="p-title">Brand Playbooks</div><div class="p-desc">Documentation that captures how a brand sounds, who it talks to, and how it should show up online.</div></div>
-      <div class="pcard"><div class="p-num">05</div><div class="p-title">Portfolio Platforms</div><div class="p-desc">Built with AI and deployed on GitHub Pages. Fast to make, easy to update, looks the part.</div></div>
-      <div class="pcard"><div class="p-num">06</div><div class="p-title">Prompt Libraries</div><div class="p-desc">Sets of prompts built around specific brands or marketing tasks so the output is always relevant.</div></div>
+  <div class="s-bg bg-ivory"></div>
+  <div class="wrap" style="max-width:min(90vw,1080px);width:100%;">
+    <span class="eye rv a1">Digital Infrastructure</span>
+    <h2 class="d3 rv a2" style="margin-bottom:1.8rem;">Turning Knowledge Into<br>Digital Products That Work</h2>
+    <div class="pg rv a3">
+      <div class="pcard"><div class="pn">01</div><div class="pt">Creator Programs</div><div class="pd">UGC briefs, influencer coordination, and content structures that keep output consistent and on-brand.</div></div>
+      <div class="pcard"><div class="pn">02</div><div class="pt">AI Workflow Products</div><div class="pd">AI-assisted processes built into repeatable workflows so the work gets done faster without dropping quality.</div></div>
+      <div class="pcard"><div class="pn">03</div><div class="pt">Online Courses</div><div class="pd">Taking expertise and turning it into structured learning products people can actually buy and use.</div></div>
+      <div class="pcard"><div class="pn">04</div><div class="pt">Brand Playbooks</div><div class="pd">Documentation that captures how a brand sounds, who it talks to, and how it should show up online.</div></div>
+      <div class="pcard"><div class="pn">05</div><div class="pt">Portfolio Platforms</div><div class="pd">Built with AI and deployed on GitHub Pages. Fast to make, easy to update, looks the part.</div></div>
+      <div class="pcard"><div class="pn">06</div><div class="pt">Prompt Libraries</div><div class="pd">Sets of prompts built around specific brands or marketing tasks so the output is always relevant.</div></div>
     </div>
   </div>
 </section>
 
-<!-- ===== 9 — CAPABILITY STACK ===== -->
+<!-- 9 CAPABILITIES -->
 <section class="slide" id="s9">
-  <div class="s-bg"></div>
-  <div class="s-cnt center" style="max-width:min(90vw,1000px);width:100%;">
-    <span class="eyebrow r">Full Capability Stack</span>
-    <h2 class="h2 r" style="margin-bottom:2rem;">Strategic Arsenal</h2>
-    <div class="cap-wrap r">
-      <div class="cc">Strategic Brand Growth</div>
-      <div class="cc">AI Marketing Systems</div>
-      <div class="cc">Luxury Positioning</div>
-      <div class="cc">Viral Visibility</div>
-      <div class="cc">Psychology-Driven Copy</div>
-      <div class="cc">Creator Ecosystems</div>
-      <div class="cc">Funnel Architecture</div>
-      <div class="cc">UGC Systems</div>
-      <div class="cc">Digital Product Thinking</div>
-      <div class="cc">AI Prompt Engineering</div>
-      <div class="cc">Brand Storytelling</div>
-      <div class="cc">Brand Psychology</div>
-      <div class="cc">Omni-Presence Strategy</div>
-      <div class="cc">Vibecoding</div>
-      <div class="cc">Influencer Marketing</div>
-      <div class="cc">Content Strategy</div>
-      <div class="cc">Strategic Copywriting</div>
-      <div class="cc">Digital Infrastructure</div>
+  <div class="s-bg bg-ivory2"></div>
+  <div class="wrap mid" style="max-width:min(90vw,980px);width:100%;">
+    <span class="eye rv a1">Full Capability Stack</span>
+    <h2 class="d3 rv a2" style="margin-bottom:1.8rem;">Strategic Arsenal</h2>
+    <div class="cap-cloud rv a3">
+      <div class="cc">Strategic Brand Growth</div><div class="cc">AI Marketing Systems</div>
+      <div class="cc">Luxury Positioning</div><div class="cc">Viral Visibility</div>
+      <div class="cc">Psychology-Driven Copy</div><div class="cc">Creator Ecosystems</div>
+      <div class="cc">Funnel Architecture</div><div class="cc">UGC Systems</div>
+      <div class="cc">Digital Product Thinking</div><div class="cc">AI Prompt Engineering</div>
+      <div class="cc">Brand Storytelling</div><div class="cc">Brand Psychology</div>
+      <div class="cc">Content Strategy</div><div class="cc">Vibecoding</div>
+      <div class="cc">Influencer Marketing</div><div class="cc">Strategic Copywriting</div>
+      <div class="cc">Digital Infrastructure</div><div class="cc">Omni-Presence Strategy</div>
     </div>
   </div>
 </section>
 
-<!-- ===== 10 — PHILOSOPHY ===== -->
+<!-- 10 PHILOSOPHY -->
 <section class="slide" id="s10">
   <div class="s-bg"></div>
-  <div class="s-cnt center">
-    <div class="q-wrap">
-      <span class="eyebrow r">Philosophy</span>
-      <span class="qm r">"</span>
+  <div class="wrap mid">
+    <div class="qwrap">
+      <span class="eye rv a1">Philosophy</span>
+      <span class="open-q rv a2">"</span>
       <div class="q-area">
         <p class="q on" data-q="0">Luxury brands grow through perception long before conversion.</p>
-        <p class="q" data-q="1">The future belongs to strategic operators who combine AI, psychology, and digital systems.</p>
-        <p class="q" data-q="2">Visibility without strategy is movement without direction.</p>
+        <p class="q"    data-q="1">The future belongs to strategic operators who combine AI, psychology, and digital systems.</p>
+        <p class="q"    data-q="2">Visibility without strategy is movement without direction.</p>
       </div>
-      <div class="qdots r" id="qdots">
+      <div class="qdots rv a3" id="qdots">
         <div class="qd on" data-q="0"></div>
-        <div class="qd" data-q="1"></div>
-        <div class="qd" data-q="2"></div>
+        <div class="qd"    data-q="1"></div>
+        <div class="qd"    data-q="2"></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===== 11 — FUTURE VISION ===== -->
+<!-- 11 VISION -->
 <section class="slide" id="s11">
   <div class="s-bg"></div>
-  <div class="s-cnt" style="max-width:min(90vw,1100px);width:100%;">
-    <div class="grid2">
+  <div class="wrap" style="max-width:min(90vw,1080px);width:100%;">
+    <div class="g2">
       <div>
-        <span class="eyebrow r">Vision</span>
-        <h2 class="h2 r" style="margin-bottom:1.4rem;">
-          The Future Of<br>Strategic Brand<br><span style="color:var(--gold);">Operations.</span>
-        </h2>
-        <p class="body r">
-          AI is not replacing strategic thinking. It is making more of it possible.
-          The people who do well will be the ones who understand brands, understand audiences,
-          and know how to use the tools available to them.
-        </p>
+        <span class="eye rv a1">Vision</span>
+        <h2 class="d3 rv a2" style="margin-bottom:1.3rem;">The Future Of<br>Strategic Brand<br><span style="color:var(--gold);">Operations.</span></h2>
+        <p class="body rv a3">AI is not replacing strategic thinking. It is making more of it possible. The people who do well will be the ones who understand brands, understand audiences, and know how to use the tools available to them.</p>
       </div>
-      <div class="pillars r">
-        <div class="pillar"><div class="pl"></div><div><div class="ph4">AI-Native Strategist</div><p class="pp">Using AI tools to work faster and think better, without losing the strategy behind it.</p></div></div>
-        <div class="pillar"><div class="pl"></div><div><div class="ph4">Luxury Digital Specialist</div><p class="pp">Working with high-end brands that care about how they show up and who they reach.</p></div></div>
-        <div class="pillar"><div class="pl"></div><div><div class="ph4">Modern Marketing Operator</div><p class="pp">Combining an understanding of people, brands, and the tools that make good work happen.</p></div></div>
-        <div class="pillar"><div class="pl"></div><div><div class="ph4">Brand Builder</div><p class="pp">Creating digital presence that grows over time and actually means something to the right audience.</p></div></div>
+      <div class="pillars rv a4">
+        <div class="pillar"><div class="pl"></div><div><div class="ph">AI-Native Strategist</div><p class="pp">Using AI tools to work faster and think better, without losing the strategy behind it.</p></div></div>
+        <div class="pillar"><div class="pl"></div><div><div class="ph">Luxury Digital Specialist</div><p class="pp">Working with high-end brands that care about how they show up and who they reach.</p></div></div>
+        <div class="pillar"><div class="pl"></div><div><div class="ph">Modern Marketing Operator</div><p class="pp">Combining an understanding of people, brands, and the tools that make good work happen.</p></div></div>
+        <div class="pillar"><div class="pl"></div><div><div class="ph">Brand Builder</div><p class="pp">Creating digital presence that grows over time and actually means something to the right audience.</p></div></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===== 12 — CTA ===== -->
+<!-- 12 CTA -->
 <section class="slide" id="s12">
   <div class="s-bg"></div>
-  <div class="s-cnt center">
-    <span style="font-size:0.62rem;letter-spacing:0.26em;text-transform:uppercase;color:var(--gold);margin-bottom:1.4rem;display:block;" class="r">Let's Build Together</span>
-    <h2 class="h2 r" style="margin-bottom:1rem;">
-      Building Strategic<br>Visibility For<br><span style="color:var(--gold);">Modern Brands.</span>
-    </h2>
-    <p class="cta-sub r">
+  <div class="wrap mid">
+    <span class="eye rv a1">Let's Build Together</span>
+    <h2 class="d2 rv a2" style="margin-bottom:.9rem;">Building Strategic Visibility<br>For <span style="color:var(--gold);">Modern Brands.</span></h2>
+    <p class="cta-serif rv a3">
       If you're building something in the luxury or digital space<br>
       and want someone who thinks strategically and moves fast, let's talk.
     </p>
-    <div class="btns r">
-      <button class="btn-p">Connect</button>
-      <button class="btn-s">Explore Work</button>
-      <button class="btn-s">LinkedIn</button>
-      <button class="btn-s">Collaborate</button>
+    <div class="btns rv a4">
+      <a href="mailto:hello@signeputna.com" class="btn-gold">Get In Touch</a>
+      <a href="https://linkedin.com/in/signe-putna" target="_blank" rel="noopener" class="btn-line">LinkedIn</a>
+      <a href="#" onclick="go(0);return false;" class="btn-line">Back To Start</a>
     </div>
-    <div class="sig r">
+    <div class="sig rv a5">
       <div class="sig-d"></div>
       <span class="sig-t">Signe Putna — Strategic Brand Growth Specialist</span>
       <div class="sig-d"></div>
@@ -832,24 +666,41 @@ html, body {
 </div>
 
 <script>
-// ===================== SLIDES ENGINE =====================
-const slides = [...document.querySelectorAll('.slide')];
+const SLIDES = [
+  {id:'s1',  name:'Intro'},
+  {id:'s2',  name:'Positioning'},
+  {id:'s3',  name:'Story'},
+  {id:'s4',  name:'Italian Sea'},
+  {id:'s5',  name:'Tecnomar × LB'},
+  {id:'s6',  name:'Pulina'},
+  {id:'s7',  name:'AI Systems'},
+  {id:'s8',  name:'Digital Work'},
+  {id:'s9',  name:'Capabilities'},
+  {id:'s10', name:'Philosophy'},
+  {id:'s11', name:'Vision'},
+  {id:'s12', name:'Contact'},
+];
+
+const slides = SLIDES.map(s => document.getElementById(s.id));
 const total  = slides.length;
 let cur = 0, busy = false;
 
-const dotsEl = document.getElementById('nav-dots');
-slides.forEach((_, i) => {
+const dotsEl = document.getElementById('dots');
+SLIDES.forEach((s, i) => {
   const d = document.createElement('div');
-  d.className = 'nd' + (i === 0 ? ' on' : '');
+  d.className = 'dot' + (i === 0 ? ' on' : '');
+  d.innerHTML = `<span class="dot-tip">${s.name}</span>`;
   d.addEventListener('click', () => go(i));
   dotsEl.appendChild(d);
 });
 
 function updateChrome() {
-  document.getElementById('pb').style.width = ((cur + 1) / total * 100) + '%';
-  document.getElementById('counter').textContent =
-    String(cur + 1).padStart(2,'0') + ' / ' + String(total).padStart(2,'0');
-  document.querySelectorAll('.nd').forEach((d, i) => d.classList.toggle('on', i === cur));
+  document.getElementById('pb').style.width = ((cur+1)/total*100).toFixed(2)+'%';
+  document.getElementById('slide-num').textContent = String(cur+1).padStart(2,'0')+' / '+String(total).padStart(2,'0');
+  const n = document.getElementById('slide-name');
+  n.textContent = SLIDES[cur].name;
+  n.classList.toggle('lit', cur === 0);
+  document.querySelectorAll('.dot').forEach((d,i) => d.classList.toggle('on', i === cur));
 }
 
 function go(idx) {
@@ -859,140 +710,79 @@ function go(idx) {
   cur = ((idx % total) + total) % total;
   const s = slides[cur];
   s.classList.add('active');
-  s.querySelectorAll('.r').forEach(el => {
-    el.style.animation = 'none'; el.offsetHeight; el.style.animation = '';
-  });
+  s.querySelectorAll('.rv').forEach(el => { el.style.animation='none'; el.offsetHeight; el.style.animation=''; });
   updateChrome();
-  setTimeout(() => { busy = false; }, 700);
+  setTimeout(() => { busy = false; }, 680);
 }
 
-document.getElementById('arr-prev').addEventListener('click', () => go(cur - 1));
-document.getElementById('arr-next').addEventListener('click', () => go(cur + 1));
+document.getElementById('ap').addEventListener('click', () => go(cur-1));
+document.getElementById('an').addEventListener('click', () => go(cur+1));
 document.addEventListener('keydown', e => {
-  if ([' ','ArrowRight','ArrowDown'].includes(e.key)) { e.preventDefault(); go(cur + 1); }
-  if (['ArrowLeft','ArrowUp'].includes(e.key)) { e.preventDefault(); go(cur - 1); }
+  if ([' ','ArrowRight','ArrowDown'].includes(e.key)) { e.preventDefault(); go(cur+1); }
+  if (['ArrowLeft','ArrowUp'].includes(e.key))         { e.preventDefault(); go(cur-1); }
 });
-let tx = 0;
-document.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, {passive:true});
-document.addEventListener('touchend',   e => {
-  const dx = e.changedTouches[0].clientX - tx;
-  if (Math.abs(dx) > 45) go(cur + (dx < 0 ? 1 : -1));
-}, {passive:true});
-let wt = 0;
-document.addEventListener('wheel', e => {
-  const now = Date.now(); if (now - wt < 700) return; wt = now;
-  go(cur + (e.deltaY > 0 ? 1 : -1));
-}, {passive:true});
+let tx=0;
+document.addEventListener('touchstart', e=>{tx=e.touches[0].clientX;},{passive:true});
+document.addEventListener('touchend',   e=>{const dx=e.changedTouches[0].clientX-tx; if(Math.abs(dx)>44) go(cur+(dx<0?1:-1));},{passive:true});
+let wt=0;
+document.addEventListener('wheel', e=>{const n=Date.now();if(n-wt<680)return;wt=n;go(cur+(e.deltaY>0?1:-1));},{passive:true});
 
-// ===================== AI NODE DIAGRAM =====================
 function buildNodes() {
-  const wrap = document.getElementById('nodeWrap');
-  const svg  = document.getElementById('nodeSVG');
-  if (!wrap) return;
-  // Clear previous
-  while (svg.firstChild) svg.removeChild(svg.firstChild);
-  wrap.querySelectorAll('.nd-node').forEach(n => n.remove());
+  const wrap=document.getElementById('nodeWrap');
+  const svg=document.getElementById('nodeSVG');
+  if(!wrap) return;
+  while(svg.firstChild) svg.removeChild(svg.firstChild);
+  wrap.querySelectorAll('.nd-n').forEach(n=>n.remove());
+  const W=wrap.offsetWidth, H=wrap.offsetHeight, cx=W/2, cy=H/2, r=Math.min(W,H)*.36;
+  const NS='http://www.w3.org/2000/svg';
+  const tools=[{l:'CLAUDE',g:true},{l:'VIBE\nCODE',g:false},{l:'LOVABLE',g:true},{l:'SYNTH\nAI',g:false},{l:'GITHUB',g:true},{l:'PROMPT\nENG',g:false}];
 
-  const W = wrap.offsetWidth, H = wrap.offsetHeight;
-  const cx = W / 2, cy = H / 2;
-  const r  = Math.min(W, H) * 0.36;
-  const NS = 'http://www.w3.org/2000/svg';
+  const c=document.createElement('div');
+  c.className='nd-n';
+  c.style.cssText=`position:absolute;width:68px;height:68px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;left:${cx-34}px;top:${cy-34}px;background:linear-gradient(135deg,rgba(182,144,46,.15),rgba(182,144,46,.04));border:1.5px solid rgba(182,144,46,.32);color:var(--gold);font-size:.5rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-family:'Inter Tight',sans-serif;box-shadow:0 4px 18px rgba(182,144,46,.12);`;
+  c.textContent='AI\nCORE';
+  wrap.appendChild(c);
 
-  const tools = [
-    { label: 'CLAUDE',      isGold: true  },
-    { label: 'VIBE\nCODE',  isGold: false },
-    { label: 'LOVABLE',     isGold: true  },
-    { label: 'SYNTH\nAI',   isGold: false },
-    { label: 'GITHUB',      isGold: true  },
-    { label: 'PROMPT\nENG', isGold: false },
-  ];
-
-  // Center node
-  const cnd = document.createElement('div');
-  cnd.className = 'nd-node';
-  cnd.style.cssText = `position:absolute;width:70px;height:70px;border-radius:50%;
-    display:flex;align-items:center;justify-content:center;text-align:center;
-    left:${cx-35}px;top:${cy-35}px;
-    background:linear-gradient(135deg,rgba(184,146,58,0.15),rgba(184,146,58,0.04));
-    border:1.5px solid rgba(184,146,58,0.35);
-    color:var(--gold);font-size:0.52rem;font-weight:700;letter-spacing:0.08em;
-    text-transform:uppercase;font-family:'Inter Tight',sans-serif;
-    box-shadow:0 4px 20px rgba(184,146,58,0.12);`;
-  cnd.textContent = 'AI\nCORE';
-  wrap.appendChild(cnd);
-
-  tools.forEach((t, i) => {
-    const angle = (i / tools.length) * Math.PI * 2 - Math.PI / 2;
-    const nx = cx + r * Math.cos(angle);
-    const ny = cy + r * Math.sin(angle);
-
-    const line = document.createElementNS(NS, 'line');
-    line.setAttribute('x1', cx); line.setAttribute('y1', cy);
-    line.setAttribute('x2', nx); line.setAttribute('y2', ny);
-    line.setAttribute('stroke', t.isGold ? 'rgba(184,146,58,0.22)' : 'rgba(58,111,168,0.18)');
-    line.setAttribute('stroke-width', '1');
-    line.setAttribute('stroke-dasharray', '4 5');
-    const anim = document.createElementNS(NS, 'animate');
-    anim.setAttribute('attributeName', 'stroke-dashoffset');
-    anim.setAttribute('values', '0;18'); anim.setAttribute('dur', `${2.5 + i * 0.4}s`);
-    anim.setAttribute('repeatCount', 'indefinite');
-    line.appendChild(anim);
-    svg.appendChild(line);
-
-    const nd = document.createElement('div');
-    nd.className = 'nd-node';
-    const bg = t.isGold ? 'rgba(184,146,58,0.08)' : 'rgba(58,111,168,0.07)';
-    const bc = t.isGold ? 'rgba(184,146,58,0.28)' : 'rgba(58,111,168,0.22)';
-    const col = t.isGold ? 'var(--gold)' : 'var(--blue)';
-    const ks = document.createElement('style');
-    ks.textContent = `@keyframes nf${i}{0%,100%{transform:translate(0,0)}50%{transform:translate(${Math.cos(angle)*3}px,${Math.sin(angle)*3}px)}}`;
+  tools.forEach((t,i)=>{
+    const angle=(i/tools.length)*Math.PI*2-Math.PI/2;
+    const nx=cx+r*Math.cos(angle), ny=cy+r*Math.sin(angle);
+    const line=document.createElementNS(NS,'line');
+    line.setAttribute('x1',cx);line.setAttribute('y1',cy);line.setAttribute('x2',nx);line.setAttribute('y2',ny);
+    line.setAttribute('stroke',t.g?'rgba(182,144,46,.2)':'rgba(23,20,13,.1)');
+    line.setAttribute('stroke-width','1');line.setAttribute('stroke-dasharray','4 5');
+    const anim=document.createElementNS(NS,'animate');
+    anim.setAttribute('attributeName','stroke-dashoffset');anim.setAttribute('values','0;18');
+    anim.setAttribute('dur',`${2.5+i*.4}s`);anim.setAttribute('repeatCount','indefinite');
+    line.appendChild(anim);svg.appendChild(line);
+    const nd=document.createElement('div');
+    nd.className='nd-n';
+    const bg=t.g?'rgba(182,144,46,.08)':'rgba(23,20,13,.04)';
+    const bc=t.g?'rgba(182,144,46,.28)':'rgba(23,20,13,.1)';
+    const col=t.g?'var(--gold)':'var(--ink2)';
+    const ks=document.createElement('style');
+    ks.textContent=`@keyframes nf${i}{0%,100%{transform:translate(0,0)}50%{transform:translate(${(Math.cos(angle)*3).toFixed(1)}px,${(Math.sin(angle)*3).toFixed(1)}px)}}`;
     document.head.appendChild(ks);
-    nd.style.cssText = `position:absolute;width:56px;height:56px;border-radius:50%;
-      display:flex;align-items:center;justify-content:center;
-      left:${nx-28}px;top:${ny-28}px;
-      background:${bg};border:1px solid ${bc};color:${col};
-      font-size:0.44rem;font-weight:700;letter-spacing:0.04em;text-align:center;
-      white-space:pre;text-transform:uppercase;font-family:'Inter Tight',sans-serif;
-      transition:transform .3s ease,box-shadow .3s ease;
-      animation:nf${i} ${4+i*.5}s ease-in-out infinite;
-      box-shadow:0 2px 10px rgba(24,21,15,0.07);`;
-    nd.textContent = t.label;
-    nd.addEventListener('mouseenter', () => {
-      nd.style.transform = 'scale(1.18)';
-      nd.style.boxShadow = `0 6px 20px ${t.isGold ? 'rgba(184,146,58,0.2)' : 'rgba(58,111,168,0.15)'}`;
-      line.setAttribute('stroke-width','1.5');
-    });
-    nd.addEventListener('mouseleave', () => {
-      nd.style.transform = ''; nd.style.boxShadow = '0 2px 10px rgba(24,21,15,0.07)';
-      line.setAttribute('stroke-width','1');
-    });
+    nd.style.cssText=`position:absolute;width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;left:${(nx-27).toFixed(1)}px;top:${(ny-27).toFixed(1)}px;background:${bg};border:1px solid ${bc};color:${col};font-size:.42rem;font-weight:700;letter-spacing:.04em;text-align:center;white-space:pre;text-transform:uppercase;font-family:'Inter Tight',sans-serif;transition:transform .3s,box-shadow .3s;animation:nf${i} ${4+i*.5}s ease-in-out infinite;box-shadow:0 2px 8px rgba(23,20,13,.07);`;
+    nd.textContent=t.l;
+    nd.addEventListener('mouseenter',()=>{nd.style.transform='scale(1.18)';nd.style.boxShadow=t.g?'0 6px 18px rgba(182,144,46,.2)':'0 6px 18px rgba(23,20,13,.1)';line.setAttribute('stroke-width','2');});
+    nd.addEventListener('mouseleave',()=>{nd.style.transform='';nd.style.boxShadow='0 2px 8px rgba(23,20,13,.07)';line.setAttribute('stroke-width','1');});
     wrap.appendChild(nd);
   });
 }
 
-// ===================== PHILOSOPHY QUOTES =====================
-let aq = 0;
-const qEls  = [...document.querySelectorAll('#s10 .q')];
-const qdEls = [...document.querySelectorAll('#s10 .qd')];
+let aq=0;
+const qEls=[...document.querySelectorAll('#s10 .q')];
+const qdEls=[...document.querySelectorAll('#s10 .qd')];
 let qtimer;
-function showQ(i) {
-  qEls.forEach((q, j) => q.classList.toggle('on', j === i));
-  qdEls.forEach((d, j) => d.classList.toggle('on', j === i));
-  aq = i;
-}
-qdEls.forEach(d => d.addEventListener('click', () => {
-  clearInterval(qtimer); showQ(+d.dataset.q);
-  qtimer = setInterval(() => showQ((aq + 1) % qEls.length), 3500);
-}));
-const s10 = document.getElementById('s10');
-new MutationObserver(() => {
-  if (s10.classList.contains('active')) qtimer = setInterval(() => showQ((aq+1)%qEls.length), 3500);
+function showQ(i){qEls.forEach((q,j)=>q.classList.toggle('on',j===i));qdEls.forEach((d,j)=>d.classList.toggle('on',j===i));aq=i;}
+qdEls.forEach(d=>d.addEventListener('click',()=>{clearInterval(qtimer);showQ(+d.dataset.q);qtimer=setInterval(()=>showQ((aq+1)%qEls.length),3500);}));
+new MutationObserver(()=>{
+  if(document.getElementById('s10').classList.contains('active')) qtimer=setInterval(()=>showQ((aq+1)%qEls.length),3500);
   else clearInterval(qtimer);
-}).observe(s10, {attributes:true, attributeFilter:['class']});
+}).observe(document.getElementById('s10'),{attributes:true,attributeFilter:['class']});
 
-// ===================== INIT =====================
-window.addEventListener('load', () => { buildNodes(); updateChrome(); });
-window.addEventListener('resize', buildNodes);
+window.addEventListener('load',()=>{buildNodes();updateChrome();});
+window.addEventListener('resize',buildNodes);
 </script>
 </body>
 </html>
